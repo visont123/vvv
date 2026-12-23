@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pincha PES 6</title>
+<meta name="description" content="Página de hinchas de Estudiantes de La Plata para una liga de PES 6 entre amigos: tabla y goleadores por edición, último partido, títulos y enlaces para asociarse.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>
+/* Concepto: camiseta rayada hecha de formas redondeadas. Un campo rojo con dobladillo de rayas abre la página; la tabla son filas-píldora y el resto es blanco con tinta cálida y números grandes tipo marcador. */
+:root{
+  --bg:#FAF8F8; --card:#FFFFFF; --fg:#1B1214; --muted:#6B5A5E; --line:#E7DDDF;
+  --red:#D5112B; --soft:#FBE8EB; --hero:#C8102E; --on-hero:#FFFFFF; --paper:#FFFFFF;
+  --chip:rgba(255,255,255,.16);
+  --r:24px;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#140B0D; --card:#1F1215; --fg:#F6EDEE; --muted:#B9A5A9; --line:#3A2428;
+    --red:#FF5468; --soft:#2E1318; --hero:#B80E28; --paper:#F6EDEE; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#140B0D; --card:#1F1215; --fg:#F6EDEE; --muted:#B9A5A9; --line:#3A2428;
+  --red:#FF5468; --soft:#2E1318; --hero:#B80E28; --paper:#F6EDEE; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Hero */
+.hero{background:linear-gradient(rgba(112,6,22,.80),rgba(112,6,22,.90)),url(img/hinchada.jpg) center 30%/cover no-repeat var(--hero);color:var(--on-hero);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);border-radius:0 0 44px 44px;overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.nav .mark{font-family:var(--display);font-size:20px;letter-spacing:.1em;font-weight:800}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.nav a{display:block;text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .15s}
+.nav a:hover{background:var(--chip)}
+.hero-body{padding-block:clamp(36px,8vw,84px) clamp(28px,5vw,44px);min-width:0}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(56px,15vw,168px);line-height:.88;margin:0;text-transform:uppercase;letter-spacing:-.005em}
+.hero h1 span{display:block}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none;font-size:15px}
+.facts li{min-width:0;background:var(--chip);border-radius:999px;padding:8px 20px 8px 16px}
+.facts b{font-family:var(--display);font-size:24px;font-weight:800;margin-right:8px;letter-spacing:.02em}
+.stripes{height:34px;background:repeating-linear-gradient(90deg,var(--hero) 0 28px,var(--paper) 28px 56px)}
+
+/* Secciones */
+section{padding-block:clamp(36px,6vw,64px);scroll-margin-top:8px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin-bottom:22px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,54px);line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
+
+/* Selector de edición */
+.pick{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.sel{position:relative;display:block}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select{appearance:none;-webkit-appearance:none;font:600 16px/1.2 var(--body);color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:12px 48px 12px 22px;cursor:pointer;min-width:190px;transition:border-color .15s}
+select:hover,select:focus-visible{border-color:var(--red)}
+
+/* Tabla */
+.tablebox{overflow-x:auto;margin:0 -4px;padding:0 4px 4px}
+table{border-collapse:separate;border-spacing:0 8px;width:100%;min-width:600px;font-variant-numeric:tabular-nums}
+th{padding:4px 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:center}
+td{padding:12px 10px;text-align:center;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+td:first-child{border-left:1px solid var(--line);border-radius:20px 0 0 20px;width:64px}
+td:last-child{border-right:1px solid var(--line);border-radius:0 20px 20px 0}
+th.team,td.team{text-align:left}
+td.team{font-weight:600;white-space:nowrap;font-size:18px}
+.b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--red);font-family:var(--display);font-weight:800;font-size:21px;line-height:1}
+td.pts{font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+tr.us td{background:var(--hero);color:var(--on-hero);border-color:var(--hero)}
+tr.us .b{background:rgba(255,255,255,.24);color:#fff}
+.note{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+/* Goleadores */
+.scorers{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.scorers li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.scorers .rk{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;color:var(--red)}
+.scorers .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.scorers .tm{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.scorers .gl{font-family:var(--display);font-weight:900;font-size:36px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.scorers .gl small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.scorers .bar{grid-column:2 / 4;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.scorers .bar i{display:block;height:100%;background:var(--red);border-radius:999px}
+.scorers li.empty .nm{color:var(--muted);font-weight:400}
+.scorers li.empty .rk{color:var(--line)}
+
+/* Último partido */
+.match{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(20px,4vw,36px)}
+.match .meta{margin:0 0 18px;color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px}
+.score .t{font-family:var(--display);font-weight:800;font-size:clamp(22px,5vw,44px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.score .t:first-child{text-align:right}
+.score .res{font-family:var(--display);font-weight:900;font-size:clamp(48px,12vw,104px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--soft);border-radius:28px;padding:.06em .22em}
+.score .res em{font-style:normal;color:var(--red);padding:0 .12em}
+.match .goals{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+.pill{display:inline-block;margin-left:12px;padding:3px 14px;border-radius:999px;background:var(--hero);color:#fff;font-size:12px;letter-spacing:.1em;vertical-align:middle}
+
+/* Cierre: socios y tienda */
+.join{background:linear-gradient(rgba(112,6,22,.80),rgba(112,6,22,.90)),url(img/hinchada.jpg) center 30%/cover no-repeat var(--hero);color:var(--on-hero);border-radius:44px 44px 0 0;margin-top:clamp(20px,4vw,40px);padding-bottom:0}
+.join h2{font-size:clamp(48px,11vw,112px);line-height:.9}
+.join p{max-width:46ch;font-size:19px;margin:16px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 clamp(36px,6vw,56px)}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:600;text-decoration:none;letter-spacing:.03em;border:2px solid var(--on-hero);color:var(--on-hero);transition:transform .15s,background .15s}
+.btn.solid{background:var(--paper);color:var(--hero);border-color:var(--paper)}
+.btn:hover{transform:translateY(-2px)}
+.btn.line:hover{background:var(--chip)}
+.join :focus-visible{outline-color:var(--on-hero)}
+
+/* Nosotros: títulos */
+.total{background:var(--hero);color:#fff;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase;padding:6px 20px;border-radius:999px}
+.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:14px 14px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.tcard .tile{background:#fff;border-radius:22px;height:250px;padding:14px}
+.tcard .tile img{display:block;width:100%;height:100%;object-fit:contain}
+.tcard .tx{padding:0 10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tcard h3{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;margin:0;text-transform:uppercase}
+.tcard .n{margin:0;display:flex;align-items:baseline;gap:10px;color:var(--muted);font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.tcard .n b{font-family:var(--display);font-weight:900;font-size:68px;line-height:.9;color:var(--red);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--soft);color:var(--red);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600}
+
+/* Animación al tocar un link */
+h2{position:relative}
+.nav a,.btn{position:relative;overflow:hidden}
+.nav a:active,.btn:active{transform:scale(.94)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.3;transform:scale(0);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+h2.land{animation:land .8s cubic-bezier(.2,.9,.25,1.2) .3s}
+@keyframes land{0%{transform:translateY(14px) scale(.97)}55%{transform:translateY(-4px) scale(1.01)}100%{transform:none}}
+h2.land::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:7px;border-radius:999px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,transparent 14px 28px);transform-origin:left;animation:sweep 1.1s ease-out .3s both;pointer-events:none}
+.join h2.land::after{background:repeating-linear-gradient(90deg,var(--on-hero) 0 14px,transparent 14px 28px)}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@media (max-width:520px){
+  body{font-size:16px}
+  .score{grid-template-columns:1fr;text-align:center;gap:6px}
+  .score .t:first-child{text-align:center}
+  .scorers li{padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Panel de admin */
+.adm{display:flex;justify-content:flex-start;margin:-28px 0 clamp(26px,5vw,40px)}
+.admin-link{background:none;border:0;color:var(--on-hero);opacity:.6;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:10px 6px;border-radius:999px;transition:opacity .15s}
+.admin-link:hover,.admin-link:focus-visible{opacity:1}
+dialog.admin{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:32px;padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;font-family:var(--body)}
+dialog.admin::backdrop{background:rgba(20,8,10,.6)}
+.admin-in{padding:clamp(16px,3vw,28px)}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-head h2{font-size:clamp(30px,6vw,42px)}
+.admin-head .sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.admin h3{font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;line-height:1;margin:0 0 6px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:14px;min-width:0}
+.acard .help{margin:0 0 12px;color:var(--muted);font-size:14px}
+.admin label{display:grid;gap:5px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted);min-width:0}
+.admin input[type=text],.admin input[type=number],.admin input[type=password]{font:500 16px/1.2 var(--body);color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+.admin input:focus-visible{border-color:var(--red);outline:none}
+.admin select{min-width:0;width:100%;padding:10px 44px 10px 16px;font-size:16px}
+.admin .sel{min-width:0}
+.arow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.arow.goals{grid-template-columns:1fr 1fr}
+.abtn{border:0;background:var(--hero);color:#fff;border-radius:999px;padding:11px 22px;font:600 15px/1 var(--body);cursor:pointer;transition:transform .15s,opacity .15s}
+.abtn:hover{transform:translateY(-1px)}
+.abtn:active{transform:scale(.96)}
+.abtn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.abtn.sm{padding:8px 12px}
+.abtn.dark{background:var(--fg);color:var(--bg)}
+.aacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.amsg{margin:10px 0 0;font-size:14px;min-height:1.3em;color:var(--muted)}
+.amsg.err{color:var(--red);font-weight:600}
+.tscroll{overflow-x:auto}
+.trow,.thead{display:grid;grid-template-columns:minmax(120px,2.2fr) repeat(6,minmax(54px,1fr)) 44px;gap:6px;min-width:560px;margin-bottom:6px;align-items:center}
+.thead{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.trow input{padding:9px 10px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;gap:6px;margin-bottom:6px;align-items:center}
+.trow2{margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.abtn,.admin-link{transition:none}}
+
+/* Anuncio del próximo partido */
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:22px;padding:12px 24px 12px 12px;background:#fff;color:#1B1214;border-radius:32px;width:fit-content;max-width:100%;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.nx-tag{background:#C8102E;color:#fff;border-radius:999px;padding:7px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.nx-vs{font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.nx-vs em{font-style:normal;color:#C8102E;padding:0 .35em}
+.nx-when{font-size:14px;color:#6B5A5E;font-weight:600;min-width:0}
+@media (max-width:520px){.next{padding:14px 18px;gap:10px}.nx-vs{font-size:26px}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Secciones">
+      <span class="mark">Pincha · PES 6</span>
+      <ul>
+        <li><a href="#tabla">Tabla</a></li>
+        <li><a href="#goleadores">Goleadores</a></li>
+        <li><a href="#partido">Último partido</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#socios">Socios</a></li>
+      </ul>
+    </nav>
+    <div class="next" id="next" role="status" hidden></div>
+    <div class="hero-body">
+      <h1><span>Estudiantes</span><span>de La Plata</span></h1>
+      <ul class="facts">
+        <li><b>1905</b>año de fundación</li>
+        <li><b>4</b>equipos en la primera</li>
+        <li><b>UNO</b>Estadio Jorge Luis Hirschi</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stripes" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="tabla">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tabla de la liga</h2>
+        <label class="pick"><span>Ver edición</span>
+          <span class="sel"><select id="edicion">
+            <option value="5">5ta edición · actual</option>
+            <option value="4">4ta edición</option>
+            <option value="3">3ra edición</option>
+            <option value="2">2da edición</option>
+            <option value="1">1ra edición</option>
+          </select></span>
+        </label>
+      </div>
+      <div class="tablebox" role="region" aria-label="Tabla de posiciones" tabindex="0">
+        <table>
+          <thead><tr><th>#</th><th class="team">Club</th><th>PJ</th><th>GF-GC</th><th>G</th><th>P</th><th>E</th><th>DG</th><th>Pts</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="table-note" hidden></p>
+    </div>
+  </section>
+
+  <section id="goleadores">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Máximos goleadores</h2>
+        <label class="pick"><span>Ver edición</span>
+          <span class="sel"><select id="edicion-goles">
+            <option value="5">5ta edición · actual</option>
+            <option value="4">4ta edición</option>
+            <option value="3">3ra edición</option>
+            <option value="2">2da edición</option>
+          </select></span>
+        </label>
+      </div>
+      <ol class="scorers" id="scorers"></ol>
+      <p class="note" id="goles-note" hidden></p>
+    </div>
+  </section>
+
+  <section id="partido">
+    <div class="wrap">
+      <div class="sec-head"><h2>Último partido</h2></div>
+      <div class="match" id="match"></div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="wrap">
+      <div class="sec-head"><h2>Nosotros</h2><span class="total" id="titulos-total"></span></div>
+      <div class="titles" id="titulos"></div>
+    </div>
+  </section>
+</main>
+
+<section class="join" id="socios">
+  <div class="wrap">
+    <h2>Hacete socio</h2>
+    <p>Sumate al club desde el sitio oficial y pasá por la Tienda Pincha.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://sumate.estudiantesdelaplata.com/" target="_blank" rel="noopener">Asociate</a>
+      <a class="btn line" href="https://estudiantesdelaplata.com/socios/" target="_blank" rel="noopener">Info para socios</a>
+      <a class="btn line" href="https://tiendapincha.com/" target="_blank" rel="noopener">Tienda Pincha</a>
+    </div>
+    <div class="adm"><button type="button" class="admin-link" id="admin-open">Admin</button></div>
+  </div>
+  <div class="stripes" aria-hidden="true"></div>
+</section>
+
+<dialog class="admin" id="admin" aria-labelledby="admin-title">
+  <div class="admin-in">
+    <div class="admin-head">
+      <div>
+        <h2 id="admin-title">Panel de admin</h2>
+        <p class="sub" id="admin-season">Solo para quien carga los resultados</p>
+      </div>
+      <button type="button" class="abtn ghost sm" id="admin-close" aria-label="Cerrar el panel">✕</button>
+    </div>
+
+    <div id="admin-login">
+      <div class="acard">
+        <p class="help">Escribí la contraseña para cargar resultados.</p>
+        <form id="login-form">
+          <label>Contraseña
+            <input type="password" id="pw" autocomplete="current-password" required>
+          </label>
+          <div class="aacts"><button class="abtn" type="submit">Entrar</button></div>
+          <p class="amsg" id="login-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="admin-body" hidden>
+      <div class="acard">
+        <h3>Cargar resultado</h3>
+        <p class="help">Sirve para cualquier partido, también entre otros equipos: elegí quién es local y quién visitante y la tabla se actualiza sola. Los de liga suman puntos. Copa, supercopa y amistoso no tocan la tabla. "Último partido" cambia solo si juega Estudiantes.</p>
+        <form id="result-form">
+          <div class="arow">
+            <label>Tipo
+              <span class="sel"><select name="tipo" id="r-tipo">
+                <option value="liga">Liga (suma en la tabla)</option>
+                <option value="copa">Copa</option>
+                <option value="supercopa">Supercopa</option>
+                <option value="amistoso">Amistoso</option>
+              </select></span>
+            </label>
+            <label>Fecha (opcional)
+              <input type="text" name="fecha" id="r-fecha" maxlength="40" placeholder="Ej.: 20/12/2026">
+            </label>
+          </div>
+          <div class="arow">
+            <label>Local
+              <span class="sel"><select name="local" id="r-local"></select></span>
+            </label>
+            <label>Visitante
+              <span class="sel"><select name="visitante" id="r-visitante"></select></span>
+            </label>
+          </div>
+          <div class="arow goals">
+            <label>Goles del local
+              <input type="number" name="gl" id="r-gl" min="0" max="99" inputmode="numeric" required>
+            </label>
+            <label>Goles del visitante
+              <input type="number" name="gv" id="r-gv" min="0" max="99" inputmode="numeric" required>
+            </label>
+          </div>
+          <label>Detalle de goles (opcional)
+            <input type="text" name="goles" id="r-goles" maxlength="200" placeholder="Ej.: Pavone (2), Calderon (2)">
+          </label>
+          <div class="aacts"><button class="abtn" type="submit">Cargar</button></div>
+          <p class="amsg" id="result-msg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="acard">
+        <h3>Próximo partido</h3>
+        <p class="help">Aparece como anuncio arriba de la página. Se borra solo cuando cargás el resultado de ese partido, o con el botón de quitar.</p>
+        <form id="next-form">
+          <div class="arow">
+            <label>Rival de Estudiantes
+              <span class="sel"><select name="rival" id="n-rival"></select></span>
+            </label>
+            <label>Torneo
+              <span class="sel"><select name="tipo" id="n-tipo">
+                <option value="liga">Liga PES 6</option>
+                <option value="copa">Copa PES 6</option>
+                <option value="supercopa">Supercopa</option>
+                <option value="amistoso">Amistoso</option>
+              </select></span>
+            </label>
+          </div>
+          <label>Fecha y hora (opcional)
+            <input type="text" name="fecha" id="n-fecha" maxlength="60" placeholder="Ej.: Sábado 27/12 · 21:00 hs">
+          </label>
+          <div class="aacts">
+            <button class="abtn" type="submit">Publicar anuncio</button>
+            <button class="abtn ghost" type="button" id="next-clear">Quitar anuncio</button>
+          </div>
+          <p class="amsg" id="next-msg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="acard">
+        <h3>Editar tabla</h3>
+        <p class="help">Para corregir números de la edición en curso. Los puntos se calculan solos (3 por victoria, 1 por empate).</p>
+        <div class="tscroll">
+          <div class="thead" aria-hidden="true"><span>Equipo</span><span>PJ</span><span>G</span><span>E</span><span>P</span><span>GF</span><span>GC</span><span></span></div>
+          <div id="te-rows"></div>
+        </div>
+        <div class="aacts">
+          <button class="abtn ghost" type="button" id="te-add">Agregar equipo</button>
+          <button class="abtn" type="button" id="te-save">Guardar tabla</button>
+        </div>
+        <p class="amsg" id="te-msg" role="status"></p>
+      </div>
+
+      <div class="acard">
+        <h3>Goleadores</h3>
+        <p class="help">La página muestra los 3 primeros de cada edición. Podés cargar más.</p>
+        <div class="arow">
+          <label>Edición
+            <span class="sel"><select id="se-ed"></select></span>
+          </label>
+        </div>
+        <div id="se-rows"></div>
+        <div class="aacts">
+          <button class="abtn ghost" type="button" id="se-add">Agregar goleador</button>
+          <button class="abtn" type="button" id="se-save">Guardar goleadores</button>
+        </div>
+        <p class="amsg" id="se-msg" role="status"></p>
+      </div>
+
+      <div class="acard">
+        <h3>Títulos</h3>
+        <p class="help">Escribí las ediciones ganadas, separadas por coma.</p>
+        <div id="ti-rows"></div>
+        <div class="aacts"><button class="abtn" type="button" id="ti-save">Guardar títulos</button></div>
+        <p class="amsg" id="ti-msg" role="status"></p>
+      </div>
+
+      <div class="acard">
+        <h3>Temporada</h3>
+        <p class="help">Archiva la tabla actual como edición terminada y arranca la siguiente en cero, con los mismos equipos.</p>
+        <div class="aacts"><button class="abtn dark" type="button" id="close-season">Terminar temporada</button></div>
+        <p class="amsg" id="close-msg" role="status"></p>
+      </div>
+
+      <div class="aacts"><button class="abtn ghost" type="button" id="admin-logout">Salir</button></div>
+    </div>
+  </div>
+</dialog>
+
+
+<script type="application/json" id="liga-data">
+{
+  "temporada": 5,
+  "equipos": [
+    {
+      "n": "Estudiantes",
+      "pj": 0,
+      "g": 0,
+      "e": 0,
+      "p": 0,
+      "gf": 0,
+      "gc": 0
+    },
+    {
+      "n": "San Lorenzo",
+      "pj": 0,
+      "g": 0,
+      "e": 0,
+      "p": 0,
+      "gf": 0,
+      "gc": 0
+    },
+    {
+      "n": "Boca Juniors",
+      "pj": 0,
+      "g": 0,
+      "e": 0,
+      "p": 0,
+      "gf": 0,
+      "gc": 0
+    },
+    {
+      "n": "Vélez Sarsfield",
+      "pj": 0,
+      "g": 0,
+      "e": 0,
+      "p": 0,
+      "gf": 0,
+      "gc": 0
+    }
+  ],
+  "ediciones": {
+    "1": [
+      {
+        "n": "Gimnasia",
+        "pj": 16,
+        "gf": 30,
+        "gc": 11,
+        "g": 5,
+        "p": 3,
+        "e": 4,
+        "dg": 18,
+        "pts": 33
+      },
+      {
+        "n": "San Lorenzo",
+        "pj": 16,
+        "gf": 25,
+        "gc": 15,
+        "g": 9,
+        "p": 2,
+        "e": 3,
+        "dg": 9,
+        "pts": 31
+      },
+      {
+        "n": "Estudiantes",
+        "pj": 16,
+        "gf": 9,
+        "gc": 5,
+        "g": 5,
+        "p": 3,
+        "e": 4,
+        "dg": 5,
+        "pts": 26
+      },
+      {
+        "n": "Boca Juniors",
+        "pj": 16,
+        "gf": 11,
+        "gc": 30,
+        "g": 1,
+        "p": 8,
+        "e": 4,
+        "dg": -23,
+        "pts": 7
+      }
+    ],
+    "2": [
+      {
+        "n": "Gimnasia",
+        "pj": 15,
+        "gf": 27,
+        "gc": 15,
+        "g": 7,
+        "p": 2,
+        "e": 3,
+        "dg": 7,
+        "pts": 36
+      },
+      {
+        "n": "Estudiantes",
+        "pj": 18,
+        "gf": 15,
+        "gc": 12,
+        "g": 3,
+        "p": 3,
+        "e": 5,
+        "dg": 8,
+        "pts": 27
+      },
+      {
+        "n": "San Lorenzo",
+        "pj": 18,
+        "gf": 22,
+        "gc": 25,
+        "g": 4,
+        "p": 6,
+        "e": 3,
+        "dg": 2,
+        "pts": 21
+      },
+      {
+        "n": "Vélez Sarsfield",
+        "pj": 18,
+        "gf": 26,
+        "gc": 29,
+        "g": 4,
+        "p": 6,
+        "e": 2,
+        "dg": -9,
+        "pts": 18
+      }
+    ],
+    "3": [
+      {
+        "n": "San Lorenzo",
+        "pj": 18,
+        "gf": 44,
+        "gc": 30,
+        "g": 11,
+        "p": 2,
+        "e": 5,
+        "dg": 24,
+        "pts": 38
+      },
+      {
+        "n": "Estudiantes",
+        "pj": 18,
+        "gf": 31,
+        "gc": 25,
+        "g": 8,
+        "p": 6,
+        "e": 3,
+        "dg": 6,
+        "pts": 30
+      },
+      {
+        "n": "Vélez Sarsfield",
+        "pj": 18,
+        "gf": 33,
+        "gc": 36,
+        "g": 5,
+        "p": 9,
+        "e": 4,
+        "dg": -3,
+        "pts": 18
+      },
+      {
+        "n": "Boca Juniors",
+        "pj": 18,
+        "gf": 27,
+        "gc": 45,
+        "g": 2,
+        "p": 10,
+        "e": 6,
+        "dg": -17,
+        "pts": 12
+      }
+    ],
+    "4": [
+      {
+        "n": "Estudiantes",
+        "pj": 18,
+        "gf": 42,
+        "gc": 24,
+        "g": 10,
+        "p": 3,
+        "e": 5,
+        "dg": 18,
+        "pts": 35
+      },
+      {
+        "n": "San Lorenzo",
+        "pj": 18,
+        "gf": 46,
+        "gc": 32,
+        "g": 9,
+        "p": 4,
+        "e": 5,
+        "dg": 14,
+        "pts": 29
+      },
+      {
+        "n": "Boca Juniors",
+        "pj": 18,
+        "gf": 30,
+        "gc": 47,
+        "g": 6,
+        "p": 10,
+        "e": 4,
+        "dg": -17,
+        "pts": 16
+      },
+      {
+        "n": "Vélez Sarsfield",
+        "pj": 18,
+        "gf": 24,
+        "gc": 38,
+        "g": 3,
+        "p": 9,
+        "e": 6,
+        "dg": -14,
+        "pts": 14
+      }
+    ]
+  },
+  "goleadores": {
+    "2": [
+      {
+        "n": "Calderon",
+        "g": 7
+      },
+      {
+        "n": "Pavone",
+        "g": 6
+      },
+      {
+        "n": "Maggiolo",
+        "g": 6
+      }
+    ],
+    "3": [
+      {
+        "n": "Pavone",
+        "g": 12
+      },
+      {
+        "n": "Calderon",
+        "g": 6
+      },
+      {
+        "n": "Maggiolo",
+        "g": 2
+      }
+    ],
+    "4": [
+      {
+        "n": "Pavone",
+        "g": 9
+      },
+      {
+        "n": "Calderon",
+        "g": 9
+      },
+      {
+        "n": "Luguercio",
+        "g": 7
+      }
+    ],
+    "5": []
+  },
+  "ultimo": {
+    "torneo": "Supercopa",
+    "fecha": "",
+    "local": "Estudiantes",
+    "visitante": "San Lorenzo",
+    "gl": 4,
+    "gv": 3,
+    "goles": ""
+  },
+  "titulos": [
+    {
+      "n": "Copa PES 6",
+      "img": "img/copa-pes6.png",
+      "ed": [
+        1,
+        2,
+        4
+      ],
+      "id": "copa"
+    },
+    {
+      "n": "Supercopa",
+      "img": "img/supercopa.png",
+      "ed": [
+        1,
+        2,
+        4
+      ],
+      "id": "supercopa"
+    },
+    {
+      "n": "Liga PES 6",
+      "img": "img/liga-pes6.png",
+      "ed": [
+        4
+      ],
+      "id": "liga"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('liga-data').textContent); // datos de respaldo; los reales llegan de /api/liga
+  var US = 'estudiantes';
+  var ORD = {1:'1ra',2:'2da',3:'3ra',4:'4ta',5:'5ta',6:'6ta',7:'7ma',8:'8va',9:'9na',10:'10ma'};
+  function ord(n){ return (ORD[n] || (n + 'ª')) + ' edición'; }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function sign(n){ return (n>0 ? '+' : '') + n; }
+  function keysDesc(obj){ return Object.keys(obj).map(Number).sort(function(a,b){ return b-a; }); }
+  function uniqDesc(arr){
+    var seen = {}, out = [];
+    arr.forEach(function(n){ if(!seen[n]){ seen[n] = 1; out.push(n); } });
+    return out.sort(function(a,b){ return b-a; });
+  }
+  function fillSelect(sel, ids){
+    var prev = sel.value;
+    sel.textContent = '';
+    ids.forEach(function(id){
+      var o = document.createElement('option');
+      o.value = String(id);
+      o.textContent = ord(id) + (id === D.temporada ? ' · actual' : '');
+      sel.appendChild(o);
+    });
+    sel.value = ids.map(String).indexOf(prev) > -1 ? prev : String(D.temporada);
+  }
+
+  /* Tabla */
+  var tsel = document.getElementById('edicion');
+  var tb = document.getElementById('tbody');
+  var note = document.getElementById('table-note');
+  function currentRows(){
+    var rows = D.equipos.map(function(t){
+      return {n:t.n, pj:t.pj, g:t.g, e:t.e, p:t.p, gf:t.gf, gc:t.gc, dg:t.gf-t.gc, pts:t.g*3+t.e};
+    });
+    rows.sort(function(a,b){ return b.pts-a.pts || b.dg-a.dg || b.gf-a.gf || a.n.localeCompare(b.n); });
+    return rows;
+  }
+  function renderTable(){
+    var id = Number(tsel.value);
+    var isCurrent = id === D.temporada;
+    var rows = isCurrent ? currentRows() : (D.ediciones[id] || []);
+    tb.textContent = '';
+    rows.forEach(function(r,i){
+      var tr = el('tr', r.n.toLowerCase()===US ? 'us' : '');
+      var pos = el('td','pos'); pos.appendChild(el('span','b',i+1)); tr.appendChild(pos);
+      tr.appendChild(el('td','team',r.n));
+      [r.pj, r.gf+'-'+r.gc, r.g, r.p, r.e, sign(r.dg)].forEach(function(v){ tr.appendChild(el('td','',v)); });
+      tr.appendChild(el('td','pts',r.pts));
+      tb.appendChild(tr);
+    });
+    if(isCurrent){
+      var played = rows.reduce(function(a,r){ return a+r.pj; },0);
+      note.textContent = (played===0 ? 'La temporada todavía no tiene resultados cargados. ' : '') + 'Independiente juega en la segunda división de la liga y no se cruza con estos equipos.';
+      note.hidden = false;
+    } else {
+      note.hidden = true;
+    }
+  }
+  tsel.addEventListener('change', renderTable);
+
+  /* Goleadores */
+  var gsel = document.getElementById('edicion-goles');
+  var sc = document.getElementById('scorers');
+  var gnote = document.getElementById('goles-note');
+  function renderScorers(){
+    var list = (D.goleadores[gsel.value] || []).slice(0,3);
+    var max = list.length ? Math.max.apply(null, list.map(function(s){ return s.g; })) : 1;
+    sc.textContent = '';
+    for(var i=0;i<3;i++){
+      var s = list[i];
+      var li = el('li', s ? '' : 'empty');
+      li.appendChild(el('span','rk',i+1));
+      li.appendChild(el('span','nm', s ? s.n : 'Esperando el primer gol'));
+      var gl = el('span','gl', s ? s.g : '–');
+      gl.appendChild(el('small','','goles'));
+      li.appendChild(gl);
+      var bar = el('div','bar'); var fill = el('i');
+      fill.style.width = (s && max) ? Math.round(s.g/max*100)+'%' : '0%';
+      bar.appendChild(fill); li.appendChild(bar);
+      sc.appendChild(li);
+    }
+    var none = list.length === 0;
+    gnote.textContent = none ? 'Todavía no hay goleadores cargados en esta edición.' : '';
+    gnote.hidden = !none;
+  }
+  gsel.addEventListener('change', renderScorers);
+
+  /* Último partido */
+  var m = document.getElementById('match');
+  function renderMatch(){
+    var u = D.ultimo;
+    m.textContent = '';
+    var meta = el('p','meta', u ? [u.torneo,u.fecha].filter(Boolean).join(' · ') : 'Todavía no hay partidos cargados');
+    if(u){
+      var mine = u.local.toLowerCase()===US ? [u.gl,u.gv] : (u.visitante.toLowerCase()===US ? [u.gv,u.gl] : null);
+      if(mine){ meta.appendChild(el('span','pill', mine[0]>mine[1] ? 'Victoria' : (mine[0]<mine[1] ? 'Derrota' : 'Empate'))); }
+    }
+    m.appendChild(meta);
+    var sb = el('div','score');
+    sb.appendChild(el('span','t', u ? u.local : 'Estudiantes'));
+    var res = el('span','res');
+    res.appendChild(document.createTextNode(u ? u.gl : '–'));
+    res.appendChild(el('em','',':'));
+    res.appendChild(document.createTextNode(u ? u.gv : '–'));
+    sb.appendChild(res);
+    sb.appendChild(el('span','t', u ? u.visitante : 'Rival'));
+    m.appendChild(sb);
+    if(u && u.goles){ m.appendChild(el('p','goals', u.goles)); }
+  }
+
+  /* Nosotros: títulos */
+  var box = document.getElementById('titulos');
+  function renderTitles(){
+    var count = 0;
+    box.textContent = '';
+    D.titulos.forEach(function(t){
+      count += t.ed.length;
+      var card = el('article','tcard');
+      var tile = el('div','tile');
+      var img = document.createElement('img');
+      img.src = t.img; img.alt = 'Trofeo de ' + t.n; img.decoding = 'async';
+      tile.appendChild(img); card.appendChild(tile);
+      var tx = el('div','tx');
+      tx.appendChild(el('h3','',t.n));
+      var n = el('p','n');
+      n.appendChild(el('b','',t.ed.length));
+      n.appendChild(document.createTextNode(t.ed.length===1 ? 'título' : 'títulos'));
+      tx.appendChild(n);
+      var chips = el('div','chips');
+      if(t.ed.length){ t.ed.forEach(function(e){ chips.appendChild(el('span','',ord(e))); }); }
+      else { chips.appendChild(el('span','','Todavía sin títulos')); }
+      tx.appendChild(chips);
+      card.appendChild(tx);
+      box.appendChild(card);
+    });
+    document.getElementById('titulos-total').textContent = count + (count===1 ? ' título' : ' títulos') + ' en total';
+  }
+
+  /* Anuncio del próximo partido */
+  var nx = document.getElementById('next');
+  function renderNext(){
+    var n = D.proximo;
+    nx.textContent = '';
+    if(!n || !n.rival){ nx.hidden = true; return; }
+    nx.appendChild(el('span','nx-tag','Próximo partido'));
+    var vs = el('span','nx-vs');
+    vs.appendChild(document.createTextNode('Estudiantes'));
+    vs.appendChild(el('em','','vs'));
+    vs.appendChild(document.createTextNode(n.rival));
+    nx.appendChild(vs);
+    var cuando = [n.torneo, n.fecha].filter(Boolean).join(' · ');
+    if(cuando){ nx.appendChild(el('span','nx-when',cuando)); }
+    nx.hidden = false;
+  }
+
+  function renderAll(){
+    fillSelect(tsel, uniqDesc([D.temporada].concat(keysDesc(D.ediciones))));
+    fillSelect(gsel, uniqDesc([D.temporada].concat(keysDesc(D.goleadores))));
+    renderTable(); renderScorers(); renderMatch(); renderTitles(); renderNext();
+  }
+  renderAll();
+
+  fetch('/api/liga', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('sin datos'); return r.json(); })
+    .then(function(j){ if(j && j.equipos && j.ediciones && j.goleadores && j.titulos){ D = j; renderAll(); } })
+    .catch(function(){ /* si no hay servidor (por ejemplo, abriendo el archivo suelto) queda la copia de respaldo */ });
+
+  /* ========== Panel de admin ========== */
+  var dlg = document.getElementById('admin');
+  var PW = '';
+  try { PW = sessionStorage.getItem('liga-pw') || ''; } catch(e) {}
+
+  function msg(id, text, err){
+    var n = document.getElementById(id);
+    n.textContent = text || '';
+    n.className = 'amsg' + (err ? ' err' : '');
+  }
+  function api(action, payload, pw){
+    return fetch('/api/liga', {
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body: JSON.stringify({password: pw === undefined ? PW : pw, action: action, payload: payload || {}})
+    }).then(function(r){
+      return r.json().catch(function(){ return {error:'Respuesta inválida del servidor'}; }).then(function(j){
+        if(!r.ok) throw new Error(j.error || ('Error ' + r.status));
+        return j;
+      });
+    });
+  }
+  function save(action, payload, msgId, okText){
+    msg(msgId, 'Guardando…');
+    return api(action, payload).then(function(j){
+      D = j; renderAll(); refreshAdmin();
+      msg(msgId, okText || 'Listo, ya se ve en la página.');
+      return true;
+    }).catch(function(e){ msg(msgId, e.message, true); return false; });
+  }
+
+  function showAdmin(){
+    document.getElementById('admin-login').hidden = true;
+    document.getElementById('admin-body').hidden = false;
+    refreshAdmin();
+  }
+  function logout(){
+    PW = '';
+    try { sessionStorage.removeItem('liga-pw'); } catch(e) {}
+    document.getElementById('admin-body').hidden = true;
+    document.getElementById('admin-login').hidden = false;
+  }
+  function openAdmin(){
+    if(!dlg.showModal) return;
+    if(!dlg.open) dlg.showModal();
+    if(PW){
+      api('login', {}, PW).then(showAdmin).catch(function(){ logout(); });
+    }
+  }
+  document.getElementById('admin-open').addEventListener('click', openAdmin);
+  document.getElementById('admin-close').addEventListener('click', function(){ dlg.close(); });
+  document.getElementById('admin-logout').addEventListener('click', logout);
+  dlg.addEventListener('click', function(ev){ if(ev.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function(){
+    if(location.hash === '#admin'){ history.replaceState(null, '', location.pathname + location.search); }
+  });
+  if(location.hash === '#admin') openAdmin();
+  window.addEventListener('hashchange', function(){ if(location.hash === '#admin') openAdmin(); });
+
+  document.getElementById('login-form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var input = document.getElementById('pw');
+    var pw = input.value;
+    msg('login-msg', 'Verificando…');
+    api('login', {}, pw).then(function(){
+      PW = pw;
+      try { sessionStorage.setItem('liga-pw', pw); } catch(e) {}
+      input.value = '';
+      msg('login-msg', '');
+      showAdmin();
+    }).catch(function(e){ msg('login-msg', e.message, true); });
+  });
+
+  /* Cargar resultado */
+  var rf = document.getElementById('result-form');
+  function teamOptions(sel){
+    var prev = sel.value;
+    sel.textContent = '';
+    D.equipos.forEach(function(t){
+      var o = document.createElement('option'); o.value = t.n; o.textContent = t.n; sel.appendChild(o);
+    });
+    if(prev) sel.value = prev;
+  }
+  rf.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = rf.elements;
+    save('result', {
+      tipo: f.tipo.value, fecha: f.fecha.value, local: f.local.value, visitante: f.visitante.value,
+      gl: f.gl.value, gv: f.gv.value, goles: f.goles.value
+    }, 'result-msg', 'Resultado cargado.').then(function(ok){
+      if(ok){ f.gl.value = ''; f.gv.value = ''; f.goles.value = ''; f.fecha.value = ''; }
+    });
+  });
+
+  /* Editar tabla */
+  var terows = document.getElementById('te-rows');
+  var TCOLS = ['n','pj','g','e','p','gf','gc'];
+  var TLAB = {n:'Equipo', pj:'PJ', g:'G', e:'E', p:'P', gf:'GF', gc:'GC'};
+  function teRow(t){
+    var row = el('div','trow');
+    TCOLS.forEach(function(k){
+      var i = document.createElement('input');
+      i.type = k==='n' ? 'text' : 'number';
+      if(k !== 'n'){ i.min = 0; i.max = 999; i.inputMode = 'numeric'; } else { i.maxLength = 60; }
+      i.value = t ? t[k] : (k==='n' ? '' : 0);
+      i.setAttribute('data-k', k);
+      i.setAttribute('aria-label', TLAB[k]);
+      row.appendChild(i);
+    });
+    var x = el('button','abtn ghost sm','✕');
+    x.type = 'button'; x.setAttribute('aria-label','Quitar equipo');
+    x.addEventListener('click', function(){ row.remove(); });
+    row.appendChild(x);
+    return row;
+  }
+  document.getElementById('te-add').addEventListener('click', function(){ terows.appendChild(teRow(null)); });
+  document.getElementById('te-save').addEventListener('click', function(){
+    var equipos = Array.prototype.map.call(terows.children, function(row){
+      var o = {};
+      Array.prototype.forEach.call(row.querySelectorAll('input'), function(i){ o[i.getAttribute('data-k')] = i.value; });
+      return o;
+    });
+    save('table', {equipos: equipos}, 'te-msg', 'Tabla guardada.');
+  });
+
+  /* Goleadores */
+  var sed = document.getElementById('se-ed');
+  var serows = document.getElementById('se-rows');
+  function seRow(s){
+    var row = el('div','srow');
+    var n = document.createElement('input'); n.type = 'text'; n.maxLength = 60; n.value = s ? s.n : ''; n.setAttribute('aria-label','Nombre'); n.setAttribute('data-k','n');
+    var g = document.createElement('input'); g.type = 'number'; g.min = 0; g.max = 99; g.inputMode = 'numeric'; g.value = s ? s.g : ''; g.setAttribute('aria-label','Goles'); g.setAttribute('data-k','g');
+    var x = el('button','abtn ghost sm','✕'); x.type = 'button'; x.setAttribute('aria-label','Quitar goleador');
+    x.addEventListener('click', function(){ row.remove(); });
+    row.appendChild(n); row.appendChild(g); row.appendChild(x);
+    return row;
+  }
+  function loadScorerRows(){
+    serows.textContent = '';
+    (D.goleadores[sed.value] || []).forEach(function(s){ serows.appendChild(seRow(s)); });
+  }
+  sed.addEventListener('change', loadScorerRows);
+  document.getElementById('se-add').addEventListener('click', function(){ serows.appendChild(seRow(null)); });
+  document.getElementById('se-save').addEventListener('click', function(){
+    var lista = Array.prototype.map.call(serows.children, function(row){
+      var o = {};
+      Array.prototype.forEach.call(row.querySelectorAll('input'), function(i){ o[i.getAttribute('data-k')] = i.value; });
+      return o;
+    });
+    save('scorers', {edicion: sed.value, lista: lista}, 'se-msg', 'Goleadores guardados.');
+  });
+
+  /* Títulos */
+  var tibox = document.getElementById('ti-rows');
+  function loadTitleRows(){
+    tibox.textContent = '';
+    D.titulos.forEach(function(t){
+      var lab = el('label','trow2');
+      lab.appendChild(el('span','',t.n));
+      var i = document.createElement('input');
+      i.type = 'text'; i.value = t.ed.join(', '); i.setAttribute('data-id', t.id);
+      i.placeholder = 'Ej.: 1, 2, 4';
+      lab.appendChild(i);
+      tibox.appendChild(lab);
+    });
+  }
+  document.getElementById('ti-save').addEventListener('click', function(){
+    var titulos = Array.prototype.map.call(tibox.querySelectorAll('input'), function(i){
+      var ed = i.value.split(/[\s,;]+/).filter(Boolean).map(Number);
+      return {id: i.getAttribute('data-id'), ed: ed};
+    });
+    save('titles', {titulos: titulos}, 'ti-msg', 'Títulos guardados.');
+  });
+
+  /* Terminar temporada (pide confirmar con un segundo toque) */
+  var closeBtn = document.getElementById('close-season');
+  var armed = null;
+  closeBtn.addEventListener('click', function(){
+    if(!armed){
+      closeBtn.textContent = '¿Seguro? Tocá de nuevo para confirmar';
+      msg('close-msg', 'Se archiva la tabla actual y arranca la ' + ord(D.temporada + 1).replace(' edición','') + ' edición en cero con los mismos equipos.');
+      armed = setTimeout(function(){ armed = null; closeBtn.textContent = 'Terminar temporada'; msg('close-msg',''); }, 7000);
+      return;
+    }
+    clearTimeout(armed); armed = null;
+    closeBtn.textContent = 'Terminar temporada';
+    save('close', {}, 'close-msg', 'Temporada archivada. Ya está lista la siguiente.');
+  });
+
+  /* Próximo partido */
+  var nf = document.getElementById('next-form');
+  var TIPO_DE = {'Liga PES 6':'liga','Copa PES 6':'copa','Supercopa':'supercopa','Amistoso':'amistoso'};
+  function loadNextForm(){
+    var sel = nf.elements.rival;
+    var prev = sel.value;
+    sel.textContent = '';
+    D.equipos.filter(function(t){ return t.n.toLowerCase() !== US; }).forEach(function(t){
+      var o = document.createElement('option'); o.value = t.n; o.textContent = t.n; sel.appendChild(o);
+    });
+    var n = D.proximo;
+    if(n && n.rival){
+      sel.value = n.rival;
+      nf.elements.tipo.value = TIPO_DE[n.torneo] || 'liga';
+      nf.elements.fecha.value = n.fecha || '';
+    } else {
+      if(prev) sel.value = prev;
+      nf.elements.fecha.value = '';
+    }
+  }
+  nf.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    save('next', {rival: nf.elements.rival.value, tipo: nf.elements.tipo.value, fecha: nf.elements.fecha.value}, 'next-msg', 'Anuncio publicado, ya se ve arriba de la página.');
+  });
+  document.getElementById('next-clear').addEventListener('click', function(){
+    save('next', {rival: ''}, 'next-msg', 'Anuncio quitado.');
+  });
+
+  function refreshAdmin(){
+    document.getElementById('admin-season').textContent = ord(D.temporada) + ' en curso';
+    teamOptions(rf.elements.local); teamOptions(rf.elements.visitante);
+    if(rf.elements.local.value === rf.elements.visitante.value && D.equipos[1]){ rf.elements.visitante.value = D.equipos[1].n; }
+    terows.textContent = '';
+    D.equipos.forEach(function(t){ terows.appendChild(teRow(t)); });
+    var ids = []; for(var n = D.temporada; n >= 1; n--){ ids.push(n); }
+    var prev = sed.value;
+    sed.textContent = '';
+    ids.forEach(function(n){ var o = document.createElement('option'); o.value = String(n); o.textContent = ord(n) + (n===D.temporada ? ' · actual' : ''); sed.appendChild(o); });
+    sed.value = ids.map(String).indexOf(prev) > -1 ? prev : String(D.temporada);
+    loadScorerRows();
+    loadTitleRows();
+    loadNextForm();
+  }
+
+  /* ========== Animación al tocar un link: onda desde el dedo y, en los links internos, desplazamiento suave con el título que "aterriza" ========== */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('pointerdown', function(ev){
+    var a = ev.target.closest ? ev.target.closest('.nav a, .btn') : null;
+    if(!a || calm) return;
+    var r = a.getBoundingClientRect();
+    var d = Math.max(r.width, r.height) * 2;
+    var rp = el('span','ripple');
+    rp.style.width = rp.style.height = d + 'px';
+    rp.style.left = (ev.clientX - r.left - d/2) + 'px';
+    rp.style.top = (ev.clientY - r.top - d/2) + 'px';
+    a.appendChild(rp);
+    rp.addEventListener('animationend', function(){ rp.remove(); });
+  });
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    if(!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'});
+    var h = target.querySelector('h2');
+    if(h && !calm){
+      h.classList.remove('land'); void h.offsetWidth; h.classList.add('land');
+      h.addEventListener('animationend', function done(e){
+        if(e.animationName === 'land'){ h.classList.remove('land'); h.removeEventListener('animationend', done); }
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
